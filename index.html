@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret For You 💙</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: Arial, sans-serif;
+}
+
+body{
+background: linear-gradient(135deg,#1f1c2c,#302b63,#24243e);
+min-height:100vh;
+padding:30px 15px 80px;
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+.container{
+max-width:400px;
+margin:auto;
+}
+
+h1{
+font-size:24px;
+margin-bottom:15px;
+}
+
+p{
+margin-bottom:20px;
+opacity:0.9;
+}
+
+input{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:none;
+margin-bottom:15px;
+font-size:16px;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:25px;
+background:#ff4d6d;
+color:white;
+font-size:16px;
+cursor:pointer;
+margin-bottom:10px;
+}
+
+.message-box{
+display:none;
+margin-top:20px;
+padding:20px;
+background:#ff4d6d;
+border-radius:15px;
+}
+
+/* Surprise Full Screen */
+.surprise{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(135deg,#141e30,#243b55);
+display:none;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+flex-direction:column;
+}
+
+.surprise-message{
+max-width:350px;
+font-size:18px;
+line-height:1.6;
+animation:fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+/* Falling Hearts */
+.falling-heart{
+position:fixed;
+top:-20px;
+font-size:20px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(100vh);opacity:0;}
+}
+
+.cat{
+font-size:60px;
+margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="mainContent">
+
+<h1>Let’s See How Well You Know Us 🤍</h1>
+
+<p>
+Two souls. Two names. Remove what doesn't matter.
+Keep what connects us. What remains? 😉
+</p>
+
+<input type="text" id="answer" placeholder="Type your answer here">
+
+<button onclick="checkAnswer()">Submit</button>
+
+<div class="message-box" id="messageBox">
+<div id="resultText"></div>
+<br>
+<button id="nextBtn" style="display:none;" onclick="showSurprise()">Halo Aage Jaiye✨✨ (click hear)</button>
+</div>
+
+</div>
+
+<div class="cat">🐱</div>
+
+<!-- Surprise Screen -->
+<div class="surprise" id="surpriseScreen">
+<div class="surprise-message">
+I trust you completely Chaku 💙<br><br>
+Kabhi kabhi main tumse jhagda karta hoon<br>
+sirf isliye kyunki mujhe tumhe khone ka darr lagta hai 🥺<br><br>
+Par sach ye hai...<br>
+Mujhe tum par pura bharosa hai 💫❤️
+</div>
+</div>
+
+<script>
+let attempts = 0;
+const correctAnswer = "krisha";
+
+function checkAnswer(){
+
+const input = document.getElementById("answer").value.trim().toLowerCase();
+const box = document.getElementById("messageBox");
+const result = document.getElementById("resultText");
+const nextBtn = document.getElementById("nextBtn");
+
+attempts++;
+box.style.display = "block";
+
+if(input === correctAnswer){
+
+if(attempts === 1){
+result.innerHTML =
+"Bhoolakkad ko bhi yaad hai 😌💭💖<br><br>" +
+"You remembered it in first attempt Chaku 💙✨";
+}
+else{
+result.innerHTML =
+"Tubelight hi rahoge 😑💡<br>" +
+"Der se jalti hai batti 😂<br><br>" +
+"But finally you got it Chaku 💙";
+}
+
+nextBtn.style.display = "block";
+
+}
+else{
+result.innerHTML =
+"You will remain a Tubelight 😑💡<br>" +
+"Try again Chaku 😉";
+nextBtn.style.display = "none";
+}
+
+}
+
+function showSurprise(){
+
+document.getElementById("mainContent").style.display="none";
+document.querySelector(".cat").style.display="none";
+
+let surprise=document.getElementById("surpriseScreen");
+surprise.style.display="flex";
+
+for(let i=0;i<30;i++){
+let heart=document.createElement("div");
+heart.className="falling-heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(3+Math.random()*3)+"s";
+document.body.appendChild(heart);
+}
+
+}
+</script>
+
+</body>
+</html>
